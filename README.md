@@ -5,7 +5,7 @@ Sistema dirigido por eventos para un programa de lealtad de restaurante.
 ## Enlaces
 
 - **Repositorio GitHub:** https://github.com/gianw-k/IngSoftware-Laboratorio8
-- **Análisis SonarQube:** 2
+- **Análisis SonarQube:** https://sonarqube.ingsoftware.lat/dashboard?id=Gian_Aedo_t1&codeScope=overall
 
 ## Arquitectura
 
@@ -133,8 +133,8 @@ Configuración en [`sonar-project.properties`](sonar-project.properties):
 
 ### Ejecución de pruebas automatizadas
 
-1
+![alt text](docs/tests.png)
 
 ### Análisis en SonarQube
 
-2
+![alt text](docs/sonar.png)

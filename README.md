@@ -91,6 +91,37 @@ Las credenciales del broker **no están en el código**: se leen de variables de
 entorno `RABBITMQ_*` mediante `python-dotenv`. Plantilla en
 [`.env.example`](.env.example); el archivo real `.env` no se versiona.
 
+## Reglas de recompensa
+
+El cálculo vive en [`RewardPolicy`](src/rewards/domain/reward_policy.py) y es
+configurable. Por defecto:
+
+| Parámetro | Valor | Significado |
+|-----------|-------|-------------|
+| `points_per_unit` | `1` | 1 punto por cada unidad monetaria gastada |
+| `bonus_threshold` | `100` | a partir de este monto se aplica el bono |
+| `bonus_points` | `50` | puntos extra cuando el monto alcanza el umbral |
+| `cashback_rate` | `0.02` | 2 % del monto devuelto como cashback |
+
+Fórmula:
+
+```
+puntos   = piso(monto) × points_per_unit + (bonus_points si monto ≥ bonus_threshold)
+cashback = monto × cashback_rate          (redondeado hacia abajo a 2 decimales)
+```
+
+Ejemplo con una cena de **120.50**:
+
+- puntos base: `piso(120.50) × 1 = 120`
+- bono: `120.50 ≥ 100` → `+50`
+- **total: 170 puntos**
+- cashback: `120.50 × 0.02 = 2.41`
+
+Cada tarjeta tiene su propia cuenta: las cenas repetidas con la misma tarjeta
+**acumulan** puntos y cashback; tarjetas distintas mantienen cuentas separadas.
+Para cambiar las reglas basta con ajustar los cuatro parámetros de
+`RewardPolicy`.
+
 ## Cómo ejecutar
 
 Instalación:
@@ -104,13 +135,13 @@ cp .env.example .env        # completar credenciales reales del broker
 Consumidor (microservicio de recompensas):
 
 ```bash
-python -m rewards.consumer_main
+python src/rewards/consumer_main.py
 ```
 
 Productor (registrar una cena y publicarla):
 
 ```bash
-python -m rewards.producer_main 120.50 4111111111111111 R-001
+python src/rewards/producer_main.py 99 4111111111111111 R-001
 ```
 
 ## SonarQube y pruebas

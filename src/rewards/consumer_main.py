@@ -1,17 +1,23 @@
 """Punto de entrada del CONSUMIDOR (microservicio de recompensas).
 
 Escucha el broker y ejecuta :class:`ProcessTransaction` por cada mensaje.
-Uso: ``python -m rewards.consumer_main``
+Uso: ``python src/rewards/consumer_main.py``
 """
 
 from __future__ import annotations
 
-from .application.process_transaction import ProcessTransaction
-from .domain.reward_policy import RewardPolicy
-from .infrastructure.config import BrokerConfig
-from .infrastructure.in_memory_notifier import InMemoryNotificationPublisher
-from .infrastructure.in_memory_repository import InMemoryRewardAccountRepository
-from .infrastructure.rabbitmq_consumer import RabbitMQConsumer
+import os
+import sys
+
+# Permite ejecutar este archivo como script directo: agrega src/ al path.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from rewards.application.process_transaction import ProcessTransaction
+from rewards.domain.reward_policy import RewardPolicy
+from rewards.infrastructure.config import BrokerConfig
+from rewards.infrastructure.in_memory_notifier import InMemoryNotificationPublisher
+from rewards.infrastructure.in_memory_repository import InMemoryRewardAccountRepository
+from rewards.infrastructure.rabbitmq_consumer import RabbitMQConsumer
 
 
 def build_consumer(config: BrokerConfig | None = None) -> RabbitMQConsumer:

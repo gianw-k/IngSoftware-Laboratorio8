@@ -141,7 +141,7 @@ python src/rewards/consumer_main.py
 Productor (registrar una cena y publicarla):
 
 ```bash
-python src/rewards/producer_main.py 99 4111111111111111 R-001
+python src/rewards/producer_main.py 120.50 4111111111111111 R-001
 ```
 
 ## SonarQube y pruebas
@@ -168,4 +168,4 @@ Configuración en [`sonar-project.properties`](sonar-project.properties):
 
 ### Análisis en SonarQube
 
-![alt text](docs/sonar.png)
+![alt text](docs/sonar.png)!
